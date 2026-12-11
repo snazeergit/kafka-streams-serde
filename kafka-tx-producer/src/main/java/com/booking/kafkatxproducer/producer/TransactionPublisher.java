@@ -19,7 +19,7 @@ public class TransactionPublisher {
     private String topicName;
 
     @Autowired
-    private KafkaTemplate<String, String> kafkaTemplate;
+    private KafkaTemplate<String, Transaction> kafkaTemplate;
 
     @Autowired
     private ObjectMapper mapper;
@@ -33,8 +33,7 @@ public class TransactionPublisher {
                     "USER_" + i,
                     amount,
                     LocalDateTime.now().toString());
-            String jsonAsString=mapper.writeValueAsString(tx);
-            kafkaTemplate.send(topicName, transactionId, jsonAsString);
+            kafkaTemplate.send(topicName, transactionId, tx);
             log.info("Publishing transaction {} to topic {}", transactionId, topicName);
         }
 
